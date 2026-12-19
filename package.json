@@ -1,0 +1,37 @@
+{
+  "name": "signly-class",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "predev": "node scripts/runtime.mjs",
+    "prebuild": "node scripts/runtime.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "format": "prettier --write app components lib scripts/*.mjs tests next.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-thai": "5.3.1",
+    "@mediapipe/tasks-vision": "0.10.35",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}
