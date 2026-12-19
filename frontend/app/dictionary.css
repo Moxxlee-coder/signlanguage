@@ -1,0 +1,92 @@
+.dictionary-button {
+  min-height: 44px;
+  background: #f6f9ff;
+  color: var(--blue);
+  border-color: #ccdafa;
+}
+.dictionary {
+  width: min(580px, 94%);
+  padding: 24px;
+}
+.dictionary .search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f6f9ff;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 20px 0 14px;
+}
+.dictionary .search:focus-within {
+  box-shadow: 0 0 0 2px #8dadf8;
+}
+.dictionary input {
+  color: var(--ink);
+  font: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  width: 100%;
+  min-width: 0;
+}
+.dictionary .counts {
+  color: var(--muted);
+  font-size: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.entries {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 9px;
+  height: min(52dvh, 420px);
+  overflow: auto;
+  padding: 4px;
+}
+.entries button {
+  text-align: left;
+  justify-content: space-between;
+  padding: 10px 13px;
+  min-width: 0;
+  font-weight: 400;
+}
+.entries button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.entries button span span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.entries button svg {
+  color: var(--blue);
+}
+.entries p {
+  grid-column: 1/-1;
+}
+@media (max-width: 520px) {
+  .dictionary {
+    padding: 16px;
+  }
+  .entries {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 711px) and (max-width: 970px) {
+  .preview {
+    margin: auto 0;
+  }
+  .result {
+    min-height: 140px;
+  }
+  .result textarea {
+    margin: 10px 0;
+    font-size: 24px;
+    height: 76px;
+  }
+}
