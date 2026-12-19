@@ -14,4 +14,5 @@ https://canva.link/h2r0pm0fg7zjf1i
 
 กลุ่ม ai การเรียน ซื้อเรา
 เราซื้อต้นข้าว
+
 มี UI
