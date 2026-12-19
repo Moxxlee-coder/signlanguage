@@ -7,9 +7,15 @@ import {
   Volume2,
 } from "lucide-react";
 
-const sample = "ฉันรักคุณ";
+import Dictionary from "./Dictionary";
 
-export default function TextPanel({ live }: { live: boolean }) {
+export default function TextPanel({
+  live,
+  sample,
+}: {
+  live: boolean;
+  sample: string;
+}) {
   // Keep the editable demo and the user's own text separate.
   const [demo, setDemo] = useState(sample);
   const [draft, setDraft] = useState("");
@@ -63,11 +69,7 @@ export default function TextPanel({ live }: { live: boolean }) {
       <div className="result">
         <div className="between">
           <label htmlFor="result">
-            {live
-              ? "พิมพ์ด้วยตัวเอง"
-              : demo === sample
-                ? "คำแปลตัวอย่าง"
-                : "แก้ไขตัวอย่าง"}
+            {!live && demo === sample ? "คำแปลตัวอย่าง" : "ข้อความของคุณ"}
           </label>
           <span>ภาษาไทย</span>
         </div>
@@ -92,6 +94,16 @@ export default function TextPanel({ live }: { live: boolean }) {
           )}
         </div>
       </div>
+      <Dictionary
+        key={String(live)}
+        add={(word) => {
+          const prefix = !live && text === sample ? "" : text.trimEnd();
+          const next = prefix ? prefix + " " + word : word;
+          if (next.length > 300) return false;
+          update(next);
+          return true;
+        }}
+      />
       <div className="actions">
         <button disabled={empty} onClick={speak}>
           <Volume2 />
