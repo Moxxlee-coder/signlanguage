@@ -1,0 +1,49 @@
+.model-note {
+  color: var(--muted);
+  text-align: center;
+}
+.camera-buttons {
+  margin-top: auto;
+}
+.camera-buttons button.primary,
+.camera-buttons button.primary:first-child {
+  color: white;
+  background: var(--blue);
+  border-color: transparent;
+}
+.camera-buttons button.primary:hover:not(:disabled) {
+  background: #153fab;
+}
+.predictions small {
+  color: var(--muted);
+}
+.predictions div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.predictions button {
+  min-height: 40px;
+  font-size: 15px;
+  gap: 6px;
+  padding: 6px 10px;
+}
+.predictions button:first-child {
+  border-color: #7599ef;
+  color: var(--blue);
+  background: #f6f9ff;
+}
+.predictions button span {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.preview .overlay {
+  max-width: 90%;
+}
+@media (max-width: 710px) {
+  .camera-buttons button {
+    padding-inline: 6px;
+  }
+}
