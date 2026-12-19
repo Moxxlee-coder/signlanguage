@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">สถาปัตยกรรมระบบมือสื่อสาร</title>
+<desc id="desc">ผู้ใช้ทำท่าหน้ากล้องหรือเลือกคำในหน้าเว็บ Next.js ส่งภาพให้ Python ในเครื่อง หรือค้นรหัสคำจากไฟล์ JSON จากนั้นหน้าเว็บแสดงข้อความภาษาไทย</desc>
+<style>text{font-family:"Segoe UI","Leelawadee UI",Tahoma,sans-serif}.code{font-family:Consolas,monospace}</style>
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="#f6f9fe" stroke="none" stroke-width="1.7"/>
+<g id="heading">
+<g transform="translate(64 47) scale(1.35)">
+<rect width="40" height="40" rx="12" fill="#2259e7"/>
+<path d="M12 20V10a2 2 0 0 1 4 0v8V7a2 2 0 0 1 4 0v11V9a2 2 0 0 1 4 0v10-6a2 2 0 0 1 4 0v9c0 13-13 14-17 6l-4-7c-2-4 2-5 5-1Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.2" transform="rotate(15 20 20)"/>
+<circle cx="32" cy="7" r="4" fill="#ffcf54"/>
+</g>
+<text x="138" y="86" fill="#102747" font-size="33" font-weight="700" text-anchor="start" letter-spacing="0">มือสื่อสาร</text>
+<path d="M306 60V91" stroke="#b2c1d6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="335" y="84" fill="#2158da" font-size="22" font-weight="700" text-anchor="start" letter-spacing="2.5">SYSTEM ARCHITECTURE</text>
+<text x="61" y="172" fill="#102747" font-size="53" font-weight="700" text-anchor="start" letter-spacing="0">จากภาษามืออเมริกัน (ASL) สู่ข้อความภาษาไทย</text>
+<g transform="translate(1433 76) scale(2.1666666666666665)">
+<path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6" stroke="#00775e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1505" y="98" fill="#102747" font-size="29" font-weight="700" text-anchor="start" letter-spacing="0">ทำงานบนเครื่องเดียว</text>
+<text x="1505" y="137" fill="#405975" font-size="25" font-weight="400" text-anchor="start" letter-spacing="0">ไม่บันทึกภาพจากกล้อง</text>
+<path d="M64 212H1856" stroke="#cdd9eb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="columns">
+<g transform="translate(132 249) scale(1.4583333333333333)">
+<path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" stroke="#526783" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="180" y="277" fill="#102747" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">ผู้ใช้</text>
+<g transform="translate(539 249) scale(1.4583333333333333)">
+<path d="M4 3h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M2 8h20M7 21h10M12 18v3M5 5.5h.1M8 5.5h.1" stroke="#526783" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="587" y="277" fill="#102747" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">Frontend</text>
+<g transform="translate(1068 249) scale(1.4583333333333333)">
+<path d="M4 3h16q2 0 2 2v3q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M4 14h16q2 0 2 2v3q0 2-2 2H4q-2 0-2-2v-3q0-2 2-2M6 6.5h.1M6 17.5h.1M12 10v4" stroke="#526783" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1116" y="277" fill="#102747" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">Backend</text>
+<g transform="translate(1557 249) scale(1.4583333333333333)">
+<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" stroke="#526783" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1605" y="277" fill="#102747" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">AI และข้อมูล</text>
+</g>
+<g id="camera">
+<rect x="64" y="318" width="254" height="244" rx="24" fill="#2158da" stroke="none" stroke-width="1.7"/>
+<g transform="translate(164 353) scale(2.25)">
+<path d="M4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2M16 10l6-4v12l-6-4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="191" y="466" fill="#fff" font-size="31" font-weight="700" text-anchor="middle" letter-spacing="0">แปลจากกล้อง</text>
+<text x="191" y="511" fill="#fff" font-size="24" font-weight="400" text-anchor="middle" letter-spacing="0">ทำท่าทีละคำ</text>
+<text x="387" y="396" fill="#2158da" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">ท่ามือ</text>
+<path d="M327 418H440" stroke="#2158da" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M434 411L446 418L434 425Z" stroke="#2158da" stroke-width="2" fill="#2158da" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M447 469H334" stroke="#2158da" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 462L328 469L340 476Z" stroke="#2158da" stroke-width="2" fill="#2158da" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="387" y="508" fill="#2158da" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">คำไทย</text>
+<rect x="456" y="318" width="364" height="244" rx="24" fill="#fff" stroke="#bed2fa" stroke-width="2.3"/>
+<text x="638" y="376" fill="#2158da" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="0">กล้องในเบราว์เซอร์</text>
+<path d="M483 404H793" stroke="#bed2fa" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="638" y="447" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">React + TypeScript</text>
+<text x="638" y="490" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">จับภาพเป็น JPEG</text>
+<text x="638" y="530" fill="#405975" font-size="23" font-weight="400" text-anchor="middle" letter-spacing="0">แสดงคำแปลและตัวเลือก</text>
+<text x="895" y="396" fill="#2158da" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">ภาพ JPEG</text>
+<path d="M829 418H954" stroke="#2158da" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M948 411L960 418L948 425Z" stroke="#2158da" stroke-width="2" fill="#2158da" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M961 469H836" stroke="#2158da" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M842 462L830 469L842 476Z" stroke="#2158da" stroke-width="2" fill="#2158da" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="895" y="508" fill="#2158da" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">คำ + คะแนน</text>
+<rect x="970" y="318" width="388" height="244" rx="24" fill="#fff" stroke="#bed2fa" stroke-width="2.3"/>
+<text x="1164" y="376" fill="#2158da" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="0">Next.js  ·  พอร์ต 3000</text>
+<path d="M997 404H1331" stroke="#bed2fa" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1164" y="447" fill="#102747" font-size="23" font-weight="600" text-anchor="middle" letter-spacing="0" class="code">POST /api/live/frame</text>
+<text x="1164" y="490" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">ตรวจภาพและส่งต่อ</text>
+<text x="1164" y="530" fill="#405975" font-size="23" font-weight="400" text-anchor="middle" letter-spacing="0">รับ JPEG ไม่เกิน 512 KB</text>
+<text x="1436" y="396" fill="#2158da" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">ส่งทีละภาพ</text>
+<path d="M1367 418H1498" stroke="#2158da" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1492 411L1504 418L1492 425Z" stroke="#2158da" stroke-width="2" fill="#2158da" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1505 469H1374" stroke="#2158da" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1380 462L1368 469L1380 476Z" stroke="#2158da" stroke-width="2" fill="#2158da" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1436" y="508" fill="#2158da" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">ผลจาก AI</text>
+<rect x="1514" y="318" width="342" height="244" rx="24" fill="#fff" stroke="#bed2fa" stroke-width="2.3"/>
+<text x="1685" y="376" fill="#2158da" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="0">Python  ·  พอร์ต 8765</text>
+<path d="M1541 404H1829" stroke="#bed2fa" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1685" y="447" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">MediaPipe หาพิกัดร่างกาย</text>
+<text x="1685" y="490" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">TFLite จำแนกท่ามือ</text>
+<text x="1685" y="530" fill="#405975" font-size="23" font-weight="400" text-anchor="middle" letter-spacing="0">จับคู่คำแปลใน Python</text>
+</g>
+<g id="dictionary">
+<rect x="64" y="608" width="254" height="244" rx="24" fill="#00775e" stroke="none" stroke-width="1.7"/>
+<g transform="translate(164 643) scale(2.25)">
+<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="191" y="756" fill="#fff" font-size="31" font-weight="700" text-anchor="middle" letter-spacing="0">เลือกจากคลัง</text>
+<text x="191" y="801" fill="#fff" font-size="24" font-weight="400" text-anchor="middle" letter-spacing="0">ค้นหาและเลือกคำ</text>
+<text x="387" y="686" fill="#00775e" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">เลือกคำ</text>
+<path d="M327 708H440" stroke="#00775e" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M434 701L446 708L434 715Z" stroke="#00775e" stroke-width="2" fill="#00775e" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M447 759H334" stroke="#00775e" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 752L328 759L340 766Z" stroke="#00775e" stroke-width="2" fill="#00775e" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="387" y="798" fill="#00775e" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">คำไทย</text>
+<rect x="456" y="608" width="364" height="244" rx="24" fill="#fff" stroke="#b2e1d6" stroke-width="2.3"/>
+<text x="638" y="666" fill="#00775e" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="0">คลังคำในหน้าเว็บ</text>
+<path d="M483 694H793" stroke="#b2e1d6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="638" y="737" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">โหลดรายการคำศัพท์</text>
+<text x="638" y="780" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">ค้นหาในเบราว์เซอร์</text>
+<text x="638" y="820" fill="#405975" font-size="23" font-weight="400" text-anchor="middle" letter-spacing="0">ส่งรหัสเมื่อผู้ใช้เลือกคำ</text>
+<text x="895" y="686" fill="#00775e" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">รหัสคำ</text>
+<path d="M829 708H954" stroke="#00775e" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M948 701L960 708L948 715Z" stroke="#00775e" stroke-width="2" fill="#00775e" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M961 759H836" stroke="#00775e" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M842 752L830 759L842 766Z" stroke="#00775e" stroke-width="2" fill="#00775e" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="895" y="798" fill="#00775e" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">คำแปล</text>
+<rect x="970" y="608" width="388" height="244" rx="24" fill="#fff" stroke="#b2e1d6" stroke-width="2.3"/>
+<text x="1164" y="666" fill="#00775e" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="0">Next.js  ·  พอร์ต 3000</text>
+<path d="M997 694H1331" stroke="#b2e1d6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1164" y="737" fill="#102747" font-size="23" font-weight="600" text-anchor="middle" letter-spacing="0" class="code">GET /api/vocabulary</text>
+<text x="1164" y="780" fill="#102747" font-size="23" font-weight="600" text-anchor="middle" letter-spacing="0" class="code">POST /api/translate</text>
+<text x="1164" y="820" fill="#405975" font-size="23" font-weight="400" text-anchor="middle" letter-spacing="0">ตรวจรหัสและค้นด้วย Map</text>
+<text x="1436" y="686" fill="#00775e" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">อ่านคลัง</text>
+<path d="M1367 708H1498" stroke="#00775e" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1492 701L1504 708L1492 715Z" stroke="#00775e" stroke-width="2" fill="#00775e" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1505 759H1374" stroke="#00775e" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1380 752L1368 759L1380 766Z" stroke="#00775e" stroke-width="2" fill="#00775e" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1436" y="798" fill="#00775e" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="0">รายการคำ</text>
+<rect x="1514" y="608" width="342" height="244" rx="24" fill="#fff" stroke="#b2e1d6" stroke-width="2.3"/>
+<text x="1685" y="666" fill="#00775e" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="0">vocabulary.json</text>
+<path d="M1541 694H1829" stroke="#b2e1d6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1685" y="737" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">พจนานุกรม ASL 250 คำ</text>
+<text x="1685" y="780" fill="#102747" font-size="25" font-weight="400" text-anchor="middle" letter-spacing="0">label  ·  en  ·  th</text>
+<text x="1685" y="820" fill="#405975" font-size="23" font-weight="400" text-anchor="middle" letter-spacing="0">ใช้ไฟล์ในโปรเจกต์เว็บ</text>
+</g>
+<g id="example">
+<rect x="64" y="903" width="1792" height="124" rx="22" fill="#102747" stroke="none" stroke-width="1.7"/>
+<g transform="translate(100 942) scale(1.9166666666666667)">
+<path d="M5 3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H9l-6 3V6a3 3 0 0 1 2-3M8 9h9M8 13h5" stroke="#91b4ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="168" y="978" fill="#fff" font-size="28" font-weight="600" text-anchor="start" letter-spacing="0">ตัวอย่างผลลัพธ์</text>
+<text x="410" y="980" fill="#fff" font-size="36" font-weight="700" text-anchor="start" letter-spacing="0">water</text>
+<path d="M532 967H586" stroke="#9ab8ff" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M580 960L592 967L580 974Z" stroke="#9ab8ff" stroke-width="2" fill="#9ab8ff" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="620" y="981" fill="#a4f1de" font-size="41" font-weight="700" text-anchor="start" letter-spacing="0">น้ำ</text>
+<path d="M751 931V999" stroke="#4d6688" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="801" y="959" fill="#fff" font-size="26" font-weight="600" text-anchor="start" letter-spacing="0">โหมดกล้องต้องเปิดบริการ Python และติดตั้งโมเดลในเครื่อง</text>
+<text x="801" y="999" fill="#d1e1fb" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">โหมดคลังคำทำงานได้ด้วย Next.js เพียงอย่างเดียว</text>
+</g>
+</svg>
