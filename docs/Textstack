@@ -1,89 +1,103 @@
-# Tech Stack
+# Tech Stack — มือสื่อสาร
 
-เอกสารสรุปเทคโนโลยีที่ใช้งานจริงในโปรเจกต์ **มือสื่อสาร (`signlanguage`)** และเทคโนโลยีที่วางแผนไว้สำหรับขั้นถัดไป
+สาขา `main` ใช้ **Next.js** ทำทั้งหน้าจอและ API เมื่อผู้ใช้เลือกคำจากคลังภาษามืออเมริกัน (ASL) ระบบจะแสดงคำแปลภาษาไทยจากพจนานุกรม 250 คำ เว็บและ API ทำงานในเซิร์ฟเวอร์เดียวกัน
 
----
+**ขอบเขตของรุ่นนี้** กล้องแสดงภาพสดให้ผู้ใช้จัดท่ามือ ส่วนการแปลจากภาพด้วยโมเดล Python ยังอยู่เฉพาะรุ่นทดลองในเครื่อง ข้อความ “ฉันรักคุณ” บนหน้าแรกเป็นตัวอย่างที่กำหนดไว้ล่วงหน้า
 
-## 1. ภาพรวมปัจจุบัน
+## 1. จากคำที่เลือกถึงคำแปล
 
-ณ ตอนนี้โปรเจกต์เป็น **Frontend Prototype** แบบ client-side ล้วน (ยังไม่มี backend, ยังไม่เชื่อมโมเดล AI และยังไม่มีฐานข้อมูล) เพื่อทดสอบหน้าจอกล้อง การขอสิทธิ์ใช้งานกล้อง และช่องแสดง/อ่านออกเสียงข้อความภาษาไทย
-
----
-
-## 2. Tech Stack ที่ใช้งานจริงในโค้ด
-
-### Core Framework & Language
-| เทคโนโลยี | เวอร์ชัน | หน้าที่ / รายละเอียด |
-| --- | --- | --- |
-| **Next.js** | `16.5.3` | Web framework แบบ App Router (`next.config.ts` ตั้ง `devIndicators: false`) |
-| **React / React DOM** | `19.3.1` | ไลบรารีสร้าง UI (หน้าหลัก `app/page.tsx` ใช้ `"use client"`) |
-| **TypeScript** | `5.9.3` | ภาษาหลักของโปรเจกต์ (`strict: true`, `target: "ES2022"`, path alias `@/*`) |
-| **@types/node / react / react-dom** | `22.20.8` / `19.3.4` / `19.3.0` | Type definitions สำหรับการพัฒนา |
-
-### UI, Styling & Assets
-| เทคโนโลยี | เวอร์ชัน | หน้าที่ / รายละเอียด |
-| --- | --- | --- |
-| **Vanilla CSS** | — | เขียนสไตล์ใน `app/globals.css` ด้วย CSS Variables, CSS Grid, Flexbox และ Responsive `@media` ที่ `860px` / `710px` (ไม่ได้ใช้ Tailwind CSS) |
-| **Lucide React** | `1.94.0` | ไอคอนภายในหน้าเว็บ |
-| **@fontsource-variable/noto-sans-thai** | `5.3.1` | ฟอนต์ภาษาไทยแบบ self-hosted โหลดใน `app/layout.tsx` |
-| **HTML `<dialog>`** | Native | Modal “วิธีใช้งาน” (`showModal()` / `close()`) |
-
-### Browser Web APIs
-| API | ไฟล์ที่ใช้งาน | หน้าที่ / รายละเอียด |
-| --- | --- | --- |
-| **MediaDevices API** (`navigator.mediaDevices.getUserMedia`) | `components/CameraPanel.tsx` | เปิดกล้องหน้า (`facingMode: "user"`, ปิดเสียง) และปิด stream เมื่อกดปิดหรือเกิด event `pagehide` |
-| **Web Speech API** (`window.speechSynthesis`) | `components/TextPanel.tsx` | อ่านข้อความภาษาไทยออกเสียง (`SpeechSynthesisUtterance`, `lang = "th-TH"`) |
-| **Clipboard API** (`navigator.clipboard.writeText`) | `components/TextPanel.tsx` | คัดลอกข้อความในช่องผลลัพธ์ |
-
-### Tooling & Scripts
-- **Package Manager:** `npm` (มีไฟล์ `package-lock.json`)
-- **Scripts (`package.json`):**
-  - `npm run dev` — รันเซิร์ฟเวอร์พัฒนา (`next dev`)
-  - `npm run build` — สร้าง production build (`next build`)
-  - `npm run start` — รัน production server (`next start`)
-  - `npm run typecheck` — ตรวจ TypeScript (`tsc --noEmit`)
-- **ยังไม่มีใน repo:** ESLint / Formatter config, Test framework (เช่น Vitest / Jest / Playwright), CI/CD workflow
-
----
-
-## 3. โครงสร้างไฟล์หลักใน Repo
+1. ผู้ใช้เปิด **เลือกจากคลังคำศัพท์** หน้าเว็บเรียก `GET /api/vocabulary` เพื่อโหลดรายการคำ
+2. เมื่อพิมพ์ “น้ำ” เบราว์เซอร์ค้นจากรายการที่โหลดมา คำค้นจึงอยู่บนอุปกรณ์
+3. เมื่อเลือก `water` หน้าเว็บส่ง `{"label":"water"}` ไปที่ `POST /api/translate`
+4. Backend ตรวจรูปแบบข้อมูล ค้นรหัสในพจนานุกรม และส่งคำไทยกลับมา หน้าเว็บนำค่า `text` ไปใส่ในช่องข้อความ ผู้ใช้แก้ไข คัดลอก หรือฟังเสียงอ่านได้
 
 ```text
-signlanguage/
-├── app/
-│   ├── globals.css          # สไตล์และ responsive layout ทั้งหมด
-│   ├── icon.svg             # ไอคอนเว็บไซต์
-│   ├── layout.tsx           # Root layout (lang="th"), metadata และฟอนต์
-│   └── page.tsx             # หน้าหลัก รวม CameraPanel, TextPanel และ dialog วิธีใช้งาน
-├── components/
-│   ├── CameraPanel.tsx      # ส่วนกล้อง เปิด/ปิด ขอสิทธิ์ และภาพตัวอย่าง
-│   └── TextPanel.tsx        # ส่วนข้อความ แก้ไข ล้าง คืนตัวอย่าง คัดลอก และฟังเสียง
-├── docs/
-│   ├── dev-plan.md          # แผนงานพัฒนาและขั้นตอนถัดไป
-│   ├── image-prompt.md      # prompt สำหรับสร้างภาพสาธิต public/hand-demo.png
-│   ├── pr.md                # รายละเอียด PR และวิธีตรวจทดสอบ
-│   └── tech-stack.md        # เอกสารสรุป Tech Stack (ไฟล์นี้)
-├── public/
-│   └── hand-demo.png        # ภาพสาธิตท่า ASL “I love you”
-├── next.config.ts
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-└── โครงสร้าง                 # แผนโครงสร้างฝั่ง AI/ML ในอนาคต
+เบราว์เซอร์ → frontend/services/dictionary.ts
+           → frontend/app/api/translate/route.ts
+           → backend/api/translate.ts
+           → backend/services/dictionary.ts → backend/data/vocabulary.json
 ```
 
----
+## 2. Frontend
 
-## 4. Tech Stack ที่วางแผนไว้ (ยังไม่ Implement)
+| เทคโนโลยี | หน้าที่ |
+| --- | --- |
+| Next.js 16.5.3 · App Router | `frontend/app/page.tsx` เปิดหน้าหลักและส่งคำตัวอย่างให้ `Translator.tsx` |
+| React และ React DOM 19.3.1 | จัดการสถานะกล้อง ช่องข้อความ และหน้าต่างค้นหาคำ |
+| TypeScript 5.9.3 | ตรวจชนิดข้อมูลแบบ strict ใช้ `@/*` อ้างถึงไฟล์ใน frontend และ `@backend/*` อ้างถึง backend |
+| CSS Grid และ Flexbox | `globals.css` และ `dictionary.css` จัดหน้าจอคอมพิวเตอร์และมือถือ |
+| Lucide React 1.94.0 และ Noto Sans Thai 5.3.1 | แสดงไอคอนและโหลดฟอนต์ไทยจากแพ็กเกจในโปรเจกต์ |
 
-อ้างอิงจากไฟล์ `โครงสร้าง`, `docs/dev-plan.md` และ `docs/pr.md`:
+### ส่วนที่ผู้ใช้โต้ตอบ
 
-| หมวด | เทคโนโลยี / แนวทาง | สถานะ |
+| ไฟล์ใน `frontend/components/` | การทำงาน |
+| --- | --- |
+| `Translator.tsx` | ประกอบหน้ากล้องและช่องข้อความ เปิดคู่มือด้วย HTML dialog |
+| `CameraPanel.tsx` | ขอสิทธิ์กล้องผ่าน `getUserMedia` โดยปิดไมโครโฟน หยุดสตรีมเมื่อปิดกล้องหรือออกจากหน้า |
+| `Dictionary.tsx` | ค้นหาด้วยคำไทย คำอังกฤษ หรือรหัสคำ แล้วเรียก API เมื่อเลือกคำ |
+| `TextPanel.tsx` | แก้ไขและล้างข้อความ คัดลอกผ่าน Clipboard API และอ่านออกเสียงภาษาไทยผ่าน Web Speech API |
+
+## 3. Backend
+
+Next.js ใช้ Route Handlers ใน `frontend/app/api/` เป็นจุดรับคำขอ HTTP ส่วนโค้ดตรวจข้อมูลและค้นคำอยู่ใน `backend/` ทีมจึงแก้กฎการแปลได้โดยไม่ต้องแก้หน้าจอ
+
+| เทคโนโลยี | ไฟล์ | หน้าที่ |
 | --- | --- | --- |
-| **Computer Vision / Hand Tracking** | `OpenCV` (`opencv-python`), `MediaPipe` (สกัด Hand Keypoints/Landmarks) | วางแผนไว้ |
-| **ML / Deep Learning** | `Python`, Jupyter Notebook (`train_model.ipynb`), ไฟล์โมเดล `.h5` / `.pt` / `.tflite` | วางแผนไว้ |
-| **Data Pipeline** | `collect_data.py`, `preprocess.py`, `train.py`, `predict.py`, `labels.json` | วางแผนไว้ |
-| **Backend / Translation API** | API แปลภาษามือหรือเชื่อมต่อผลลัพธ์จากทีม AI | วางแผนไว้ |
-| **Database / History** | เก็บประวัติการแปล (รอตกลงเรื่องสิทธิ์และระยะเวลาเก็บข้อมูล) | วางแผนไว้ |
+| Next.js Route Handlers และ TypeScript | `backend/api/*.ts` | รับคำขอ ตรวจข้อมูล และตอบกลับเป็น JSON บน Node.js |
+| JavaScript Map | `backend/services/dictionary.ts` | สร้างดัชนีรหัส ตรวจรหัสซ้ำ และค้นคำโดยไม่แยกตัวพิมพ์เล็กใหญ่ |
+| JSON | `backend/data/vocabulary.json` | เก็บรหัส `label` คำอังกฤษ `en` และคำไทย `th` ครบ 250 รายการ |
+| Python 3 และ urllib | `backend/python/translate_label.py` | ตัวอย่างไคลเอนต์ส่งรหัสคำให้ Next.js ใช้ทดสอบได้โดยไม่ต้องติดตั้งโมเดล |
+| Node.js Test Runner และ assert | `backend/tests/api.test.mjs` | ทดสอบ HTTP ครบทั้ง 250 รหัส คำสาธิต และกรณีข้อมูลผิดรูปแบบ |
 
-> **หมายเหตุ:** ตาม `docs/dev-plan.md` ทีมยังต้องตกลงขอบเขตภาษามือ (ASL หรือภาษามือไทย) และรูปแบบข้อมูลเข้า-ออกของโมเดล AI ก่อนเชื่อมระบบแปลจริง
+### API ที่เปิดใช้งาน
+
+| Method | เส้นทาง | ผลลัพธ์ |
+| --- | --- | --- |
+| GET | `/api/health` | สถานะบริการ ภาษา จำนวนคำ และ `aiConnected` ซึ่งเป็น `false` ใน main |
+| GET | `/api/vocabulary` | ส่ง `language`, `count` และรายการ `words` |
+| POST | `/api/translate` | รับ JSON ที่มีเฉพาะ `label` ยาว 1–64 ตัวอักษร ขนาดคำขอไม่เกิน 1,024 ไบต์ |
+
+ตัวอย่างผลลัพธ์เมื่อส่งรหัส `water`
+
+```json
+{
+  "label": "water",
+  "en": "water",
+  "text": "น้ำ",
+  "source": "dictionary"
+}
+```
+
+รหัส `ILY` ใช้สาธิตหน้าแรกและส่งกลับ `source` เป็น `example` แยกจากคลัง 250 คำ หากรหัสถูกต้องตามรูปแบบแต่ไม่พบในคลัง API จะตอบ HTTP 422 ดูรหัสข้อผิดพลาดอื่นใน [คู่มือ API](api.md)
+
+## 4. การจัดเก็บและส่งข้อมูล
+
+- หน้าเว็บบน `main` ส่งเฉพาะรหัสที่เลือกไปแปล ภาพจากกล้องและข้อความที่ผู้ใช้พิมพ์เองไม่ถูกส่งเข้า API แปลคำ
+- คลังคำศัพท์อ่านจากไฟล์ JSON ในโปรเจกต์ ข้อความที่แก้ไขอยู่ในหน่วยความจำของหน้าเว็บและหายเมื่อโหลดหน้าใหม่
+- การอ่านออกเสียงขึ้นกับบริการเสียงของเบราว์เซอร์หรือระบบปฏิบัติการ
+- รุ่นนี้ยังไม่ได้เชื่อม Supabase หรือ NVIDIA API และไม่เก็บประวัติการแปล การใช้งานคลังคำจึงไม่ต้องมี API key
+
+## 5. วิธีรันและทดสอบ
+
+ใช้ Node.js 24 และ npm workspaces รันคำสั่งจากโฟลเดอร์รากที่มี `package-lock.json`
+
+```sh
+npm ci
+npm run dev
+```
+
+เปิด [หน้าเว็บ](http://localhost:3000) หรือ [ตรวจสถานะ API](http://localhost:3000/api/health) หากต้องการลองส่งคำจาก Python ให้เปิดเทอร์มินัลอีกหน้าที่รากโปรเจกต์แล้วรัน `python backend/python/translate_label.py water`
+
+| คำสั่ง | หน้าที่ |
+| --- | --- |
+| `npm run typecheck` | ตรวจ TypeScript โดยไม่สร้างไฟล์ JavaScript |
+| `npm test` | รัน build ผ่าน pretest แล้วทดสอบ API กับเซิร์ฟเวอร์ชั่วคราว |
+| `npm run build` | สร้าง production build |
+| `npm start` | เปิดเว็บจาก production build ที่สร้างไว้ |
+
+## 6. งานที่ยังอยู่นอก main
+
+- เชื่อมโมเดล Python เข้ากับภาพจากกล้องเพื่ออ่านท่ามือจริง แล้วทดสอบกับผู้ใช้และสภาพแสงต่าง ๆ
+- หากทีมต้องการเก็บประวัติ ให้กำหนดข้อมูลที่จำเป็น สิทธิ์เข้าถึง และระยะเวลาเก็บก่อนเพิ่มฐานข้อมูล
+
+อ่านเพิ่มเติมได้ใน [แผนผังระบบและหน้าที่แต่ละโฟลเดอร์](architecture.md) และ [ที่มาของคำศัพท์และชุดข้อมูลฝึก](data.md)
