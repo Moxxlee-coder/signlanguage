@@ -3,9 +3,9 @@ import { BookOpen, Plus, Search, X } from "lucide-react";
 import { getWords, translateWord } from "@/services/dictionary";
 import type { Word } from "@backend/services/dictionary";
 
-type Props = { add: (text: string) => boolean };
+type Props = { onOpen: () => void; add: (text: string) => boolean };
 
-export default function Dictionary({ add }: Props) {
+export default function Dictionary({ add, onOpen }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const [words, setWords] = useState<Word[]>([]);
@@ -15,6 +15,7 @@ export default function Dictionary({ add }: Props) {
   const session = useRef(0);
 
   async function open() {
+    onOpen();
     const token = ++session.current;
     setQuery("");
     setError("");

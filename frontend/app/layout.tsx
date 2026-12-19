@@ -1,6 +1,7 @@
 import "@fontsource-variable/noto-sans-thai";
 import "./globals.css";
 import "./dictionary.css";
+import "./live.css";
 
 export const metadata = {
   title: "มือสื่อสาร | แปลภาษามือเป็นข้อความ",
