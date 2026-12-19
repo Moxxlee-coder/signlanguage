@@ -1,0 +1,17 @@
+sign-language-to-text/
+├── data/
+│   ├── raw/                  # วิดีโอหรือรูปภาพดิบที่ถ่ายเก็บไว้
+│   ├── processed/            # ข้อมูลที่แปลงเป็นพิกัดมือ (Keypoints/Landmarks) แล้ว
+│   └── labels.json           # ไฟล์จับคู่รหัสกับคำแปลภาษามือ
+├── notebooks/                # ไฟล์ Jupyter Notebook สำหรับทดลองและเทรนโมเดล
+│   └── train_model.ipynb
+├── models/                   # เก็บไฟล์โมเดลที่เทรนเสร็จแล้ว (เช่น .h5, .pt, .tflite)
+├── src/                      # โค้ดหลักของโปรเจกต์
+│   ├── collect_data.py       # สคริปต์เปิดกล้องเก็บข้อมูลท่ามือ
+│   ├── preprocess.py         # สคริปต์สกัดจุดพิกัดมือ (เช่น MediaPipe)
+│   ├── train.py              # สคริปต์เทรนโมเดล
+│   └── predict.py            # สคริปต์เปิดกล้องแปลภาษามือแบบ Real-time
+├── app/                      # (ถ้ามี) ส่วนหน้าจอผู้ใช้ เช่น เว็บ (Streamlit/React) หรือแอป
+├── requirements.txt          # รายชื่อไลบรารี Python ที่ใช้ (เช่น opencv-python, mediapipe)
+├── .gitignore                # กันไม่ให้เผลออัปโหลดไฟล์วิดีโอ/ข้อมูลขนาดใหญ่ขึ้น GitHub
+└── README.md                 # อธิบายวิธีติดตั้งและใช้งานโปรเจกต์
